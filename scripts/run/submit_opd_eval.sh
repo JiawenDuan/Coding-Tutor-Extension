@@ -75,6 +75,12 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+# 和 traver/run_base.py 的 --tutor_prompt_setting 可选值保持一致。
+case "$PROMPT" in
+  base|student|teacher|opd_teacher|task_teacher|level_teacher) ;;
+  *) die "--prompt 不是 run_base.py 支持的值: $PROMPT" ;;
+esac
+
 # 表里的第一个运行用序号 1；--adapter 模式从 INDEX_START 之后取序号，避开表里已占的端口。
 INDEX_START=0
 if [ -n "$ADAPTER" ] || [ -n "$BASE" ]; then
@@ -90,11 +96,6 @@ if [ -n "$ADAPTER" ] || [ -n "$BASE" ]; then
     esac
   fi
   case "$BACKEND" in qwen|llama) ;; *) die "--backend 只能是 qwen 或 llama，当前: $BACKEND" ;; esac
-  # 和 traver/run_base.py 的 --tutor_prompt_setting 可选值保持一致，拼错时在提交前就报错。
-  case "$PROMPT" in
-    base|student|privileged|teacher|opd_teacher|task_teacher|level_teacher) ;;
-    *) die "--prompt 不是 run_base.py 支持的值: $PROMPT" ;;
-  esac
 
   if [ -z "$NAME" ]; then
     NAME="$(basename "$ADAPTER")"

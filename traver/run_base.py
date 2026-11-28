@@ -23,8 +23,8 @@ def parse_args():
         "--tutor_prompt_setting",
         type=str,
         default="base",
-        choices=["base", "student", "privileged", "teacher", "opd_teacher", "task_teacher", "level_teacher"],
-        help="Tutor system prompt: base (legacy), student (deployed OPD), privileged (z only), teacher (student+z), opd_teacher (OPD SDFT structure).",
+        choices=["base", "student", "teacher", "opd_teacher", "task_teacher", "level_teacher"],
+        help="Use task_teacher or level_teacher to evaluate the corresponding OPD teacher.",
     )
     parser.add_argument("--prompt_element_file", type=str, default='prompt/prompt_elements_final.jsonl')
     parser.add_argument("--output_dir", type=str,  required=True,
@@ -167,7 +167,7 @@ def main(args):
 
     prompt_data = []
     for d in tqdm(prompt_elements):
-        _priv_levels = ("privileged", "teacher", "opd_teacher", "level_teacher")
+        _priv_levels = ("teacher", "opd_teacher", "level_teacher")
         tutor_desc = prompt_tutor(
             d,
             tokenizer,

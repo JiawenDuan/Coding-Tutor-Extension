@@ -1,16 +1,17 @@
 # Coding-Tutor-Extension
 
-这份说明只覆盖两件事：怎么提交 OPD 训练，怎么提交评测（dialogue → code generation → 跑测试）。
+本轮实验包含 4 个 OPD 训练和 10 个评测。两个原始模型和四个 SFT-200 teacher 参考评测可先运行，四个 OPD student 评测使用训练完成后保存的 adapter。
 
 所有命令都在集群上、项目根目录 `/data/wangjian/Coding-Tutor-Extension` 下执行。
 
 ## 1. 提交 OPD 训练
 
-脚本：`opd/opd_training.sh`。teacher 是冻结的 SFT-200 adapter 加上 privileged 信息，student 是 backbone 加一个新的 LoRA。
+每个 backbone 分别提交 task-aware 和 level-aware 两个训练作业。student 从原始 backbone 加一个新的 LoRA 开始训练。teacher 加载对应的 SFT-200 adapter 并冻结权重，在 task 模式下获得任务参考知识，在 level 模式下获得按模拟学生水平构造的缺失信息。
 
-一共四个模型，各提交一次：
+以下四次 `sbatch` 各提交一个训练作业。
 
 ```bash
+cd /data/wangjian/Coding-Tutor-Extension
 # Qwen3-8B
 OPD_MODE=task  DATA_PATH=output/opd/Qwen3-8B/train.jsonl sbatch opd/opd_training.sh
 OPD_MODE=level DATA_PATH=output/opd/Qwen3-8B/train.jsonl sbatch opd/opd_training.sh
@@ -76,6 +77,33 @@ checkpoints/OPD/
 
 评测跑全部 100 个任务、三个学生水平（`low_level`、`med_level`、`high_level`）。
 
+### 本轮的 10 个评测
+
+每行包含两个运行，分别对应 Qwen3-8B 和 Llama-3.1-8B-Instruct。运行名也是结果目录名。
+
+| 类别 | Qwen 运行名 | Llama 运行名 | 评测时的 tutor prompt |
+| --- | --- | --- | --- |
+| 原始模型基线（无 adapter） | `Qwen3-8B` | `Llama-3.1-8B-Instruct` | `base` |
+| SFT-200 teacher，任务参考信息 | `Qwen3-8B-sft-200-task-prompt` | `Llama-3.1-8B-Instruct-sft-200-task-prompt` | `task_teacher` |
+| SFT-200 teacher，学生缺失信息 | `Qwen3-8B-sft-200-level-prompt` | `Llama-3.1-8B-Instruct-sft-200-level-prompt` | `level_teacher` |
+| OPD student，task-aware 训练 | `Qwen3-8B-opd-task` | `Llama-3.1-8B-Instruct-opd-task` | `base` |
+| OPD student，level-aware 训练 | `Qwen3-8B-opd-level` | `Llama-3.1-8B-Instruct-opd-level` | `base` |
+
+按下面的顺序分组提交。基线按运行名选中两个模型；脚本的整个 `backbone` 组还包含四个给原始模型加特权提示的额外运行。
+
+```bash
+# 2 个原始模型基线
+bash scripts/run/submit_opd_eval.sh Qwen3-8B Llama-3.1-8B-Instruct
+
+# 4 个 teacher 参考评测，使用已有的两个 SFT-200 adapter
+bash scripts/run/submit_opd_eval.sh teacher
+
+# 4 个 student 评测，等四个 OPD 训练完成后提交
+bash scripts/run/submit_opd_eval.sh opd
+```
+
+预定义运行找不到所需的 `adapter_config.json` 时，提交脚本会提示并跳过该运行。
+
 ### 测一个 checkpoint
 
 ```bash
@@ -93,32 +121,10 @@ bash scripts/run/submit_opd_eval.sh \
 | `--prompt` | `base` | tutor 用的 prompt：`base`、`task_teacher`、`level_teacher` 等 |
 | `--backend` | 从 base 目录名判断 | `qwen` 或 `llama` |
 
-### 跑预先定义好的实验
-
-```bash
-bash scripts/run/submit_opd_eval.sh backbone teacher   # 不依赖训练，随时可以跑
-bash scripts/run/submit_opd_eval.sh opd                # 四个 OPD 模型训练完之后
-bash scripts/run/submit_opd_eval.sh Qwen3-8B           # 只跑某一个运行
-```
-
-参数是组名或运行名，可以混着写。两个 backbone（Qwen3-8B、Llama-3.1-8B-Instruct）各有下面 7 个运行，共 14 个：
-
-| 组 | 运行名 | tutor 模型 | tutor prompt |
-| --- | --- | --- | --- |
-| `backbone` | `<backbone>` | 原始模型 | `base` |
-| `backbone` | `<backbone>-task-prompt` | 原始模型 | `task_teacher` |
-| `backbone` | `<backbone>-level-prompt` | 原始模型 | `level_teacher` |
-| `teacher` | `<backbone>-sft-200-task-prompt` | SFT-200 | `task_teacher` |
-| `teacher` | `<backbone>-sft-200-level-prompt` | SFT-200 | `level_teacher` |
-| `opd` | `<backbone>-opd-task` | OPD student（task） | `base` |
-| `opd` | `<backbone>-opd-level` | OPD student（level） | `base` |
-
-`opd` 组里 adapter 还不存在的运行会被跳过并提示。
-
 ### 先看会提交什么
 
 ```bash
-DRY_RUN=1 bash scripts/run/submit_opd_eval.sh backbone teacher opd
+DRY_RUN=1 bash scripts/run/submit_opd_eval.sh Qwen3-8B Llama-3.1-8B-Instruct teacher opd
 DRY_RUN=1 bash scripts/run/submit_opd_eval.sh --adapter <adapter 目录> --base <base 模型目录>
 ```
 
