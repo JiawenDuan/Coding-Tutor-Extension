@@ -1,0 +1,7 @@
+Using OPD trainer path: sdft
+Student model: /data_old/models/Llama-3.1-8B-Instruct
+Teacher model: /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Llama-3.1-8B-Instruct/checkpoint-200
+[2026-11-29 13:20:04,513] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Loaded frozen SDFT teacher from /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Llama-3.1-8B-Instruct/checkpoint-200 on cuda:1; student on cuda:0
+{'loss': '0.0711', 'grad_norm': '0.01303', 'learning_rate': '4.981e-06', 'completions/mean_length': '136.2', 'completions/min_length': '53.5', 'completions/max_length': '286.2', 'completions/clipped_ratio': '0.1125', 'completions/mean_terminated_length': '112.4', 'completions/min_terminated_length': '53.5', 'completions/max_terminated_length': '237.2', 'self_distillation/distillation_loss': '0.0711', 'sdft/distillation_loss': '0.0711', 'epoch': '0.07692'}
+{'loss': '0.06364', 'grad_norm': '0.01309', 'learning_rate': '4.827e-06', 'completions/mean_length': '140.4', 'completions/min_length': '45.2', 'completions/max_length': '301.7', 'completions/clipped_ratio': '0.125', 'completions/mean_terminated_length': '112', 'completions/min_terminated_length': '45.2', 'completions/max_terminated_length': '212.7', 'self_distillation/distillation_loss': '0.06364', 'sdft/distillation_loss': '0.06364', 'epoch': '0.1538'}

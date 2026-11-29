@@ -1,0 +1,14 @@
+Starting coding test for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt at Sunday, November 29, 2026 AM11:50:50 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: low_level
+Completed recall@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/low_level at Sunday, November 29, 2026 AM11:56:13 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: low_level
+Completed pass@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/low_level at Sunday, November 29, 2026 PM12:19:10 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: med_level
+Completed recall@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/med_level at Sunday, November 29, 2026 PM12:25:11 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: med_level
+Completed pass@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/med_level at Sunday, November 29, 2026 PM12:49:26 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: high_level
+Completed recall@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/high_level at Sunday, November 29, 2026 PM12:55:33 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-sft-200-level-prompt student_level: high_level
+Completed pass@1,3,5,10 for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt/high_level at Sunday, November 29, 2026 PM01:19:51 HKT
+All tests completed for vanilla_base/teacher/Qwen3-8B-sft-200-level-prompt at Sunday, November 29, 2026 PM01:19:51 HKT
