@@ -1,7 +1,7 @@
 #!/bin/bash
 #SBATCH --job-name=qwen3-sft
-#SBATCH --output=/data/%u/slurm-logs/%j.out
-#SBATCH --error=/data/%u/slurm-logs/%j.err
+#SBATCH --output=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.out
+#SBATCH --error=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.err
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=60G

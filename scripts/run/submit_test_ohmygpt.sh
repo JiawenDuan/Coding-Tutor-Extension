@@ -3,7 +3,7 @@
 # 默认试跑：每个 student level 2 条对话，共 6 条；仅提交 dialogue，不跑 post。
 set -euo pipefail
 
-mkdir -p "/data/${USER}/slurm-logs"
+mkdir -p "/data/wangjian/Coding-Tutor-Extension/slurm-logs"
 
 ROOT="/data/wangjian/Coding-Tutor-Extension"
 API_KEY_FILE="$ROOT/scripts/openai_api_key.txt"

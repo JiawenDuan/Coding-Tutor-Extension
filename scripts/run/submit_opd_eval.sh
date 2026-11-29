@@ -214,7 +214,7 @@ submit_run() {  # group name backend prompt adapter index prev_post
 # 新的 post 链排在本用户已经在队列里的 post 作业后面（也可以用 EXTRA_DEP_JOB 手动指定）。
 prev_post="${EXTRA_DEP_JOB:-}"
 if [ "$DRY_RUN" != 1 ]; then
-  mkdir -p "/data/${USER}/slurm-logs"
+  mkdir -p "$ROOT/slurm-logs"
   queued=$(squeue -h -u "$USER" -o '%i %j' 2>/dev/null | awk '$2 ~ /^(test-post|post-)/ {print $1}' | paste -sd: -) || queued=""
   if [ -n "$queued" ]; then
     prev_post="${prev_post:+$prev_post:}$queued"

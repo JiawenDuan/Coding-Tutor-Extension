@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #SBATCH --job-name=test-pipeline
-#SBATCH --output=/data/%u/slurm-logs/%x-%j.out
-#SBATCH --error=/data/%u/slurm-logs/%x-%j.err
+#SBATCH --output=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.out
+#SBATCH --error=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.err
 
 # 默认 2 卡（dialogue / 单作业全流程）。第二阶段提交时可命令行覆盖，例如：
 #   sbatch --gres=gpu:1 --export=ALL,TEST_PIPELINE_PHASE=post ...
@@ -54,7 +54,7 @@ case "$PHASE" in
   *) die "TEST_PIPELINE_PHASE 必须是 all、dialogue 或 post，当前: $PHASE" ;;
 esac
 
-mkdir -p "/data/${USER}/slurm-logs"
+mkdir -p "/data/wangjian/Coding-Tutor-Extension/slurm-logs"
 
 echo "Job ${SLURM_JOB_ID:-?} phase=$PHASE on $(hostname) at $(date)"
 echo "CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-}"
@@ -186,14 +186,14 @@ else
   fi
   export TUTOR_CUDA
 
-  bash "$TUTOR_LAUNCHER" >>"/data/${USER}/slurm-logs/${SLURM_JOB_ID:-0}-tutor.log" 2>&1 &
+  bash "$TUTOR_LAUNCHER" >>"/data/wangjian/Coding-Tutor-Extension/slurm-logs/${SLURM_JOB_ID:-0}-tutor.log" 2>&1 &
   TUTOR_PID=$!
   wait_vllm_ready "$TUTOR_VLLM_PORT" "tutor"
 fi
 
 echo "========== 启动 Student vLLM（STUDENT_CUDA=$STUDENT_CUDA）=========="
 export STUDENT_CUDA STUDENT_VLLM_PORT STUDENT_MODEL_PATH
-bash "$PROJECT_ROOT/scripts/run/run_engine_student.sh" >>"/data/${USER}/slurm-logs/${SLURM_JOB_ID:-0}-student.log" 2>&1 &
+bash "$PROJECT_ROOT/scripts/run/run_engine_student.sh" >>"/data/wangjian/Coding-Tutor-Extension/slurm-logs/${SLURM_JOB_ID:-0}-student.log" 2>&1 &
 STUDENT_PID=$!
 
 wait_vllm_ready "$STUDENT_VLLM_PORT" "student"

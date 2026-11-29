@@ -63,7 +63,7 @@ checkpoints/OPD/
 
 - 必须在项目根目录下提交，脚本里用的是相对路径。
 - 每个作业申请 2 张卡：student 在第一张，teacher 在第二张。
-- 脚本没有指定日志位置，Slurm 日志是提交目录下的 `slurm-<作业号>.out`。
+- Slurm 日志在 `slurm-logs/`，文件名是 `tutor-opd-<作业号>.out` 和同名的 `.err`。目录不存在时要先建好，否则作业提交后写不开日志。
 - 同名目录已存在时重新提交，不会接着训练，而是从头再训一遍并写进同一个目录。
 - `output/` 不进 git，所以 `output/opd/` 要单独拷到集群上。重新生成用 `python opd/prepare_dialogues.py`，它读的是 `output/dialogue/vanilla/first_iter/` 下的 SFT-200 对话；如果那个目录已经改名成 `vanilla0`，要先改脚本里的 `FIRST_ITER`。
 - 训练数据只包含 80 个任务，另外 20 个任务在 `test.jsonl` 里，没有参与训练。
@@ -142,7 +142,7 @@ output/student_posttest/vanilla_base/<组>/<运行名>/<level>/
 output/student_posttest/vanilla_base/<组>/<运行名>/test_progress.log
 ```
 
-目录不用提前建。Slurm 日志在 `/data/$USER/slurm-logs/`，文件名是 `dlg-<运行名>-<作业号>.out` 和 `post-<运行名>-<作业号>.out`；同一目录下的 `<作业号>-tutor.log` 和 `<作业号>-student.log` 是两个 vLLM 的日志。
+结果目录不用提前建。Slurm 日志在 `slurm-logs/`，文件名是 `dlg-<运行名>-<作业号>.out` 和 `post-<运行名>-<作业号>.out`；同一目录下的 `<作业号>-tutor.log` 和 `<作业号>-student.log` 是两个 vLLM 的日志。
 
 ### 注意
 

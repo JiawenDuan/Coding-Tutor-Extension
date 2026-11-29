@@ -3,7 +3,7 @@
 # 卡数由 TUTOR_VLLM_BACKEND 自动决定：remote/API 用 1 卡；qwen/llama 本地模型用 2 卡。
 set -euo pipefail
 
-mkdir -p "/data/${USER}/slurm-logs"
+mkdir -p "/data/wangjian/Coding-Tutor-Extension/slurm-logs"
 
 ROOT="/data/wangjian/Coding-Tutor-Extension"
 

@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 仅提交用：dialogue（1 或 2 卡）。卡数由 submit 脚本 --gres=gpu:N 覆盖；实现逻辑在 sbatch_run_test.sh。
 #SBATCH --job-name=test-dialogue
-#SBATCH --output=/data/%u/slurm-logs/%x-%j.out
-#SBATCH --error=/data/%u/slurm-logs/%x-%j.err
+#SBATCH --output=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.out
+#SBATCH --error=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.err
 #SBATCH --gres=gpu:2
 # 1 GPU 作业在当前集群普通队列上限为 12 CPU。
 #SBATCH --cpus-per-task=12

@@ -1,14 +1,14 @@
 #!/bin/bash
 #SBATCH --job-name=tutor-ppo
-#SBATCH --output=/data/%u/slurm-logs/%j.out
-#SBATCH --error=/data/%u/slurm-logs/%j.err
+#SBATCH --output=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.out
+#SBATCH --error=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.err
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=60G
 #SBATCH --time=24:00:00
 
 # Slurm 版：与 train_tutor_model.sh 同逻辑，在集群上用 sbatch 提交：
-#   mkdir -p /data/$USER/slurm-logs
+#   mkdir -p /data/wangjian/Coding-Tutor-Extension/slurm-logs
 #   cd /data/wangjian/Coding-Tutor-Extension
 #   sbatch traver/TTT/train_tutor_model_slurm.sh
 

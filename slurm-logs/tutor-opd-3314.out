@@ -1,0 +1,5 @@
+Using OPD trainer path: sdft
+Student model: /data_old/models/Llama-3.1-8B-Instruct
+Teacher model: /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Llama-3.1-8B-Instruct/checkpoint-200
+[2026-11-29 10:14:30,199] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Loaded frozen SDFT teacher from /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Llama-3.1-8B-Instruct/checkpoint-200 on cuda:1; student on cuda:0

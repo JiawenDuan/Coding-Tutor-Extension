@@ -1,0 +1,6 @@
+Using OPD trainer path: sdft
+Student model: /data/models/Qwen3-8B
+Teacher model: /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Qwen3-8B/checkpoint-200
+Loaded chat template from /data/wangjian/Coding-Tutor-Extension/scripts/run/qwen3_nonthinking.jinja
+[2026-11-29 10:13:13,259] [INFO] [real_accelerator.py:203:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+Loaded frozen SDFT teacher from /data/wangjian/Coding-Tutor-Extension-old/checkpoints/sft-Qwen3-8B/checkpoint-200 on cuda:1; student on cuda:0

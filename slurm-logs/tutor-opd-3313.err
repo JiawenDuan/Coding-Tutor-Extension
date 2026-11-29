@@ -1,0 +1,126 @@
+/data/wangjian/Coding-Tutor-Extension/opd/train_opd.py:293: TRLExperimentalWarning: You are importing from 'trl.experimental'. APIs here are unstable and may change or be removed without notice. Silence this warning by setting environment variable TRL_EXPERIMENTAL_SILENCE=1.
+  from trl.experimental.sdft import SDFTTrainer
+[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:01<08:21,  1.26s/it]Loading weights:   7%|▋         | 26/399 [00:01<00:14, 25.72it/s]Loading weights:  10%|▉         | 39/399 [00:01<00:09, 36.64it/s]Loading weights:  13%|█▎        | 50/399 [00:01<00:07, 44.71it/s]Loading weights:  15%|█▌        | 60/399 [00:01<00:06, 50.97it/s]Loading weights:  18%|█▊        | 70/399 [00:01<00:05, 58.08it/s]Loading weights:  20%|██        | 81/399 [00:02<00:04, 66.70it/s]Loading weights:  23%|██▎       | 92/399 [00:02<00:04, 69.81it/s]Loading weights:  26%|██▌       | 103/399 [00:02<00:04, 73.89it/s]Loading weights:  29%|██▊       | 114/399 [00:02<00:03, 78.59it/s]Loading weights:  31%|███▏      | 125/399 [00:02<00:03, 77.72it/s]Loading weights:  34%|███▍      | 136/399 [00:02<00:03, 81.34it/s]Loading weights:  37%|███▋      | 147/399 [00:02<00:03, 82.67it/s]Loading weights:  40%|███▉      | 158/399 [00:02<00:03, 75.10it/s]Loading weights:  42%|████▏     | 169/399 [00:03<00:02, 80.51it/s]Loading weights:  45%|████▌     | 180/399 [00:03<00:02, 79.82it/s]Loading weights:  48%|████▊     | 191/399 [00:03<00:02, 75.90it/s]Loading weights:  51%|█████     | 202/399 [00:03<00:02, 82.40it/s]Loading weights:  53%|█████▎    | 213/399 [00:03<00:02, 75.38it/s]Loading weights:  56%|█████▌    | 224/399 [00:03<00:02, 71.06it/s]Loading weights:  59%|█████▉    | 235/399 [00:03<00:02, 75.23it/s]Loading weights:  62%|██████▏   | 246/399 [00:04<00:01, 79.35it/s]Loading weights:  64%|██████▍   | 257/399 [00:04<00:01, 73.17it/s]Loading weights:  67%|██████▋   | 268/399 [00:04<00:01, 74.04it/s]Loading weights:  70%|██████▉   | 279/399 [00:04<00:01, 78.00it/s]Loading weights:  73%|███████▎  | 290/399 [00:04<00:01, 76.35it/s]Loading weights:  75%|███████▌  | 301/399 [00:04<00:01, 70.54it/s]Loading weights:  78%|███████▊  | 313/399 [00:05<00:01, 76.03it/s]Loading weights:  81%|████████  | 323/399 [00:05<00:01, 75.09it/s]Loading weights:  84%|████████▎ | 334/399 [00:05<00:00, 79.99it/s]Loading weights:  86%|████████▋ | 345/399 [00:05<00:00, 72.32it/s]Loading weights:  89%|████████▉ | 356/399 [00:05<00:00, 75.53it/s]Loading weights:  92%|█████████▏| 367/399 [00:05<00:00, 67.37it/s]Loading weights:  95%|█████████▍| 378/399 [00:05<00:00, 66.14it/s]Loading weights:  97%|█████████▋| 389/399 [00:06<00:00, 73.98it/s]Loading weights: 100%|██████████| 399/399 [00:06<00:00, 65.11it/s]
+/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/awq/__init__.py:21: DeprecationWarning: 
+I have left this message as the final dev message to help you transition.
+
+Important Notice:
+- AutoAWQ is officially deprecated and will no longer be maintained.
+- The last tested configuration used Torch 2.6.0 and Transformers 4.51.3.
+- If future versions of Transformers break AutoAWQ compatibility, please report the issue to the Transformers project.
+
+Alternative:
+- AutoAWQ has been adopted by the vLLM Project: https://github.com/vllm-project/llm-compressor
+
+For further inquiries, feel free to reach out:
+- X: https://x.com/casper_hansen_
+- LinkedIn: https://www.linkedin.com/in/casper-hansen-804005170/
+
+  warnings.warn(_FINAL_DEV_MESSAGE, category=DeprecationWarning, stacklevel=1)
+/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/jit/_script.py:1480: DeprecationWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:01<06:52,  1.04s/it]Loading weights:   1%|          | 2/399 [00:01<03:57,  1.67it/s]Loading weights:   7%|▋         | 26/399 [00:01<00:12, 30.39it/s]Loading weights:   9%|▉         | 37/399 [00:01<00:10, 35.83it/s]Loading weights:  12%|█▏        | 49/399 [00:01<00:07, 46.60it/s]Loading weights:  15%|█▍        | 59/399 [00:01<00:06, 51.06it/s]Loading weights:  18%|█▊        | 71/399 [00:02<00:05, 62.14it/s]Loading weights:  20%|██        | 81/399 [00:02<00:04, 64.29it/s]Loading weights:  24%|██▎       | 94/399 [00:02<00:04, 75.77it/s]Loading weights:  26%|██▌       | 104/399 [00:02<00:03, 80.92it/s]Loading weights:  29%|██▊       | 114/399 [00:02<00:03, 79.70it/s]Loading weights:  31%|███▏      | 125/399 [00:02<00:03, 82.92it/s]Loading weights:  34%|███▍      | 136/399 [00:02<00:03, 81.19it/s]Loading weights:  37%|███▋      | 147/399 [00:02<00:03, 76.03it/s]Loading weights:  40%|███▉      | 159/399 [00:03<00:02, 83.28it/s]Loading weights:  42%|████▏     | 169/399 [00:03<00:02, 81.08it/s]Loading weights:  45%|████▌     | 180/399 [00:03<00:02, 75.33it/s]Loading weights:  48%|████▊     | 191/399 [00:03<00:02, 82.27it/s]Loading weights:  51%|█████     | 202/399 [00:03<00:02, 78.71it/s]Loading weights:  53%|█████▎    | 213/399 [00:03<00:02, 79.72it/s]Loading weights:  56%|█████▋    | 225/399 [00:03<00:02, 82.92it/s]Loading weights:  59%|█████▉    | 236/399 [00:04<00:02, 80.94it/s]Loading weights:  62%|██████▏   | 246/399 [00:04<00:01, 83.50it/s]Loading weights:  64%|██████▍   | 257/399 [00:04<00:01, 79.65it/s]Loading weights:  67%|██████▋   | 268/399 [00:04<00:01, 77.51it/s]Loading weights:  70%|██████▉   | 279/399 [00:04<00:01, 80.70it/s]Loading weights:  73%|███████▎  | 291/399 [00:04<00:01, 86.52it/s]Loading weights:  76%|███████▌  | 302/399 [00:04<00:01, 91.67it/s]Loading weights:  78%|███████▊  | 312/399 [00:04<00:01, 82.45it/s]Loading weights:  81%|████████  | 323/399 [00:05<00:00, 85.68it/s]Loading weights:  84%|████████▎ | 334/399 [00:05<00:00, 82.82it/s]Loading weights:  86%|████████▋ | 345/399 [00:05<00:00, 79.04it/s]Loading weights:  89%|████████▉ | 356/399 [00:05<00:00, 72.37it/s]Loading weights:  92%|█████████▏| 367/399 [00:05<00:00, 77.14it/s]Loading weights:  95%|█████████▍| 378/399 [00:05<00:00, 80.16it/s]Loading weights:  97%|█████████▋| 389/399 [00:05<00:00, 72.90it/s]Loading weights: 100%|██████████| 399/399 [00:06<00:00, 66.29it/s]
+[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'bos_token_id': None, 'pad_token_id': 151643}.
+  0%|          | 0/153 [00:00<?, ?it/s]/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [0,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [1,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [2,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [3,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [4,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [5,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [6,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [7,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [8,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [9,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [10,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [11,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [12,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [13,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [14,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [15,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [16,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [17,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [18,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [19,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [20,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [21,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [22,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [23,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [24,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [25,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [26,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [27,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [28,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [29,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [30,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+/pytorch/aten/src/ATen/native/cuda/IndexKernelUtils.cu:16: vectorized_gather_kernel: block: [162,0,0], thread: [31,0,0] Assertion `ind >=0 && ind < ind_dim_size && "vectorized gather kernel index out of bounds"` failed.
+Traceback (most recent call last):
+  File "/data/wangjian/Coding-Tutor-Extension/opd/train_opd.py", line 451, in <module>
+    main()
+  File "/data/wangjian/Coding-Tutor-Extension/opd/train_opd.py", line 447, in main
+    train_with_sdft(args, train_dataset, tokenizer, peft_config)
+  File "/data/wangjian/Coding-Tutor-Extension/opd/train_opd.py", line 406, in train_with_sdft
+    trainer.train()
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/trainer.py", line 1433, in train
+    return inner_training_loop(
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/trainer.py", line 1515, in _inner_training_loop
+    self._run_epoch(
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/trainer.py", line 1743, in _run_epoch
+    tr_loss_step = self.training_step(model, inputs, num_items_in_batch)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/trl/experimental/sdft/sdft_trainer.py", line 604, in training_step
+    output = super().training_step(model, inputs, num_items_in_batch)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/trainer.py", line 1915, in training_step
+    loss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/trl/experimental/sdft/sdft_trainer.py", line 833, in compute_loss
+    distillation_logits = self._compute_teacher_student_logits(model, self.teacher_model, inputs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/trl/experimental/sdft/sdft_trainer.py", line 1087, in _compute_teacher_student_logits
+    student_logits = self._forward_logits(
+  File "/data/wangjian/Coding-Tutor-Extension/opd/train_opd.py", line 348, in _forward_logits
+    return super()._forward_logits(model, input_ids, attention_mask, logits_to_keep)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/trl/experimental/sdft/sdft_trainer.py", line 1125, in _forward_logits
+    logits = model(**model_inputs).logits
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/accelerate/utils/operations.py", line 819, in forward
+    return model_forward(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/accelerate/utils/operations.py", line 807, in __call__
+    return convert_to_fp32(self.model_forward(*args, **kwargs))
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/amp/autocast_mode.py", line 44, in decorate_autocast
+    return func(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/peft/peft_model.py", line 1757, in forward
+    return self.base_model(
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 193, in forward
+    return self.model.forward(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/utils/generic.py", line 907, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 492, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1776, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1787, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/utils/generic.py", line 1036, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 252, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/models/qwen3/modeling_qwen3.py", line 414, in forward
+    "full_attention": create_causal_mask(**mask_kwargs),
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/masking_utils.py", line 1001, in create_causal_mask
+    causal_mask = mask_interface(
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/masking_utils.py", line 521, in sdpa_mask
+    if allow_is_causal_skip and _ignore_causal_mask_sdpa(padding_mask, q_length, kv_length, kv_offset, local_size):
+  File "/home/wangjian/miniconda3/envs/jiawen/lib/python3.10/site-packages/transformers/masking_utils.py", line 299, in _ignore_causal_mask_sdpa
+    and (padding_mask is None or padding_mask.all())
+torch.AcceleratorError: CUDA error: device-side assert triggered
+Search for `cudaErrorAssert' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+  0%|          | 0/153 [00:44<?, ?it/s]

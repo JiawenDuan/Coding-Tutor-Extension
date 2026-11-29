@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 仅提交用：单卡 post（code_gen + coding_test）。实现逻辑在 sbatch_run_test.sh。
 #SBATCH --job-name=test-post
-#SBATCH --output=/data/%u/slurm-logs/%x-%j.out
-#SBATCH --error=/data/%u/slurm-logs/%x-%j.err
+#SBATCH --output=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.out
+#SBATCH --error=/data/wangjian/Coding-Tutor-Extension/slurm-logs/%x-%j.err
 #SBATCH --gres=gpu:1
 # 单卡作业在当前集群普通队列通常上限为 12 CPU
 #SBATCH --cpus-per-task=12
