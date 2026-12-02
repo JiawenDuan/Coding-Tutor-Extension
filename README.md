@@ -51,13 +51,17 @@ sbatch opd/opd_training.sh --max_train_samples 16
 
 ```text
 checkpoints/OPD/
-  Qwen3-8B-opd-task/
-  Qwen3-8B-opd-level/
-  Llama-3.1-8B-Instruct-opd-task/
-  Llama-3.1-8B-Instruct-opd-level/
+  Qwen3-8B-opd-task/                 # 已完成，作业 3312，train_loss 0.1791
+  Qwen3-8B-opd-level/                # 失败，待 debug，作业 3313
+  Llama-3.1-8B-Instruct-opd-task/    # 已完成，作业 3314，train_loss 0.06971
+  Llama-3.1-8B-Instruct-opd-level/   # 失败，待 debug，作业 3315
 ```
 
-每个目录的根下是训练结束时的最终 adapter，另外每 100 步存一个 `checkpoint-N/`。
+每个目录的根下是训练结束时的最终 adapter，另外每 100 步存一个 `checkpoint-N/`。level 两个目录目前没有 adapter。
+
+### 异常（待 debug）
+
+两个 level 训练都失败，task 训练用同一套代码跑完了。报错是 `vectorized_gather_kernel`：embedding 查表时 token id 超出词表。日志堆栈停在 `create_causal_mask`，这是 CUDA 异步报错，真正出错的是前面的 `embed_tokens`。Qwen（作业 3313）第 1 步就退出，Llama（作业 3315）跑到第 24 步退出。离线把 level 文本重新编码后，token id 都在词表内，非法 id 是运行时拼 batch 时出现的。日志在 `slurm-logs/tutor-opd-3313.err` 和 `slurm-logs/tutor-opd-3315.err`。复现时加 `CUDA_LAUNCH_BLOCKING=1`，并在进模型前打印 `input_ids` 里越界的值。
 
 ### 注意
 
@@ -81,15 +85,17 @@ checkpoints/OPD/
 
 每行包含两个运行，分别对应 Qwen3-8B 和 Llama-3.1-8B-Instruct。运行名也是结果目录名。
 
-| 类别 | Qwen 运行名 | Llama 运行名 | 评测时的 tutor prompt |
-| --- | --- | --- | --- |
-| 原始模型基线（无 adapter） | `Qwen3-8B` | `Llama-3.1-8B-Instruct` | `base` |
-| SFT-200 teacher，任务参考信息 | `Qwen3-8B-sft-200-task-prompt` | `Llama-3.1-8B-Instruct-sft-200-task-prompt` | `task_teacher` |
-| SFT-200 teacher，学生缺失信息 | `Qwen3-8B-sft-200-level-prompt` | `Llama-3.1-8B-Instruct-sft-200-level-prompt` | `level_teacher` |
-| OPD student，task-aware 训练 | `Qwen3-8B-opd-task` | `Llama-3.1-8B-Instruct-opd-task` | `base` |
-| OPD student，level-aware 训练 | `Qwen3-8B-opd-level` | `Llama-3.1-8B-Instruct-opd-level` | `base` |
+| 类别 | Qwen 运行名 | Llama 运行名 | 评测时的 tutor prompt | 状态 |
+| --- | --- | --- | --- | --- |
+| 原始模型基线（无 adapter） | `Qwen3-8B` | `Llama-3.1-8B-Instruct` | `base` | 已完成（对话、code gen、coding test） |
+| SFT-200 teacher，任务参考信息 | `Qwen3-8B-sft-200-task-prompt` | `Llama-3.1-8B-Instruct-sft-200-task-prompt` | `task_teacher` | Qwen 和 Llama 都已完成 |
+| SFT-200 teacher，学生缺失信息 | `Qwen3-8B-sft-200-level-prompt` | `Llama-3.1-8B-Instruct-sft-200-level-prompt` | `level_teacher` | Qwen 和 Llama 都已完成 |
+| OPD student，task-aware 训练 | `Qwen3-8B-opd-task` | `Llama-3.1-8B-Instruct-opd-task` | `base` | 已完成（对话、code gen、coding test） |
+| OPD student，level-aware 训练 | `Qwen3-8B-opd-level` | `Llama-3.1-8B-Instruct-opd-level` | `base` | 未跑（训练失败，还没有 adapter） |
 
-按下面的顺序分组提交。基线按运行名选中两个模型；脚本的整个 `backbone` 组还包含四个给原始模型加特权提示的额外运行。
+结果在 `output/dialogue/vanilla_base/` 和 `output/student_posttest/vanilla_base/` 下，按组名 `backbone`、`teacher`、`opd` 再分运行名。
+
+按下面的顺序分组提交。基线按运行名选中两个模型；脚本的整个 `backbone` 组还包含四个给原始模型加特权提示的额外运行（`Qwen3-8B-task-prompt`、`Qwen3-8B-level-prompt`、`Llama-3.1-8B-Instruct-task-prompt`、`Llama-3.1-8B-Instruct-level-prompt`），这四个也还没跑。
 
 ```bash
 # 2 个原始模型基线

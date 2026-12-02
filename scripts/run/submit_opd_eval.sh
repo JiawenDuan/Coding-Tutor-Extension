@@ -22,6 +22,11 @@
 # coding_test 会原地改写 EvoCodeBench 的 Source_Code，两个 post 作业同时跑会互相污染结果，
 # 所以本脚本把所有 post 作业串成一条链，并且排在本用户已有的 post 作业之后。
 # dialogue 作业之间不互相等待，每个运行用各自的端口。
+#
+# SKIP_CODING_TEST=1 时，post 作业跑完 code_gen 就结束，不跑 coding_test，
+# 并且 post 之间不互相等待，只等自己的 dialogue。作业一起提交，由 Slurm 分配 GPU。
+# 默认关闭。不跳过 coding_test 时，post 仍串成一条链，避免同时改写 EvoCodeBench。
+#   SKIP_CODING_TEST=1 bash scripts/run/submit_opd_eval.sh Qwen3-8B
 set -euo pipefail
 
 ROOT="/data/wangjian/Coding-Tutor-Extension"
@@ -151,6 +156,7 @@ submit_run() {  # group name backend prompt adapter index prev_post
     export TUTOR_SETTING="$SETTING"
     export ITERATION="$group"
     export TUTOR_MODEL="$name"
+    export SKIP_CODING_TEST="${SKIP_CODING_TEST:-0}"
     export TUTOR_PROMPT_SETTING="$prompt"
     export TUTOR_VLLM_BACKEND="$backend"
     export STUDENT_MODEL_PATH="$STUDENT_MODEL"
@@ -180,11 +186,15 @@ submit_run() {  # group name backend prompt adapter index prev_post
     source "$(dirname "${BASH_SOURCE[0]}")/configure_dialogue_gpus.sh" >/dev/null || exit 1
 
     local post_dep="afterok:JOB1"
-    [ -z "$prev_post" ] || post_dep="$post_dep,afterany:$prev_post"
+    # 跳过 coding_test 时不再改写公共源码，post 不必串行。
+    if [ "${SKIP_CODING_TEST:-0}" != "1" ] && [ -n "$prev_post" ]; then
+      post_dep="$post_dep,afterany:$prev_post"
+    fi
 
     if [ "$DRY_RUN" = 1 ]; then
       {
         echo "  TUTOR_SETTING=$TUTOR_SETTING ITERATION=$ITERATION TUTOR_MODEL=$TUTOR_MODEL"
+        echo "  SKIP_CODING_TEST=$SKIP_CODING_TEST"
         echo "  TUTOR_PROMPT_SETTING=$TUTOR_PROMPT_SETTING TUTOR_VLLM_BACKEND=$TUTOR_VLLM_BACKEND TUTOR_USE_BASE=$TUTOR_USE_BASE"
         echo "  BASE_MODEL_PATH=$BASE_MODEL_PATH LORA_ADAPTER=${LORA_ADAPTER:-<无>}"
         echo "  TUTOR_VLLM_PORT=$TUTOR_VLLM_PORT STUDENT_VLLM_PORT=$STUDENT_VLLM_PORT gres=$DIALOGUE_SBATCH_GRES"
@@ -211,10 +221,14 @@ submit_run() {  # group name backend prompt adapter index prev_post
   )
 }
 
-# 新的 post 链排在本用户已经在队列里的 post 作业后面（也可以用 EXTRA_DEP_JOB 手动指定）。
+# 不跳过 coding_test 时，新的 post 链排在本用户已有的 post 作业后面（也可以用 EXTRA_DEP_JOB 手动指定）。
 prev_post="${EXTRA_DEP_JOB:-}"
 if [ "$DRY_RUN" != 1 ]; then
   mkdir -p "$ROOT/slurm-logs"
+fi
+if [ "${SKIP_CODING_TEST:-0}" = "1" ]; then
+  prev_post=""
+elif [ "$DRY_RUN" != 1 ]; then
   queued=$(squeue -h -u "$USER" -o '%i %j' 2>/dev/null | awk '$2 ~ /^(test-post|post-)/ {print $1}' | paste -sd: -) || queued=""
   if [ -n "$queued" ]; then
     prev_post="${prev_post:+$prev_post:}$queued"
@@ -246,7 +260,9 @@ while IFS='|' read -r group name backend prompt adapter; do
   job2="${jobs##* }"
   echo "  dialogue 作业: $job1   post 作业: $job2"
   echo "  结果: output/dialogue/$SETTING/$group/$name/  和  output/student_posttest/$SETTING/$group/$name/"
-  prev_post="$job2"
+  if [ "${SKIP_CODING_TEST:-0}" != "1" ]; then
+    prev_post="$job2"
+  fi
   submitted=$((submitted + 1))
 done <<< "$RUNS"
 

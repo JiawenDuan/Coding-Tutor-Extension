@@ -3,6 +3,7 @@
 #   all（默认）   dialogue →（可选关 vLLM）→ code_gen → coding_test
 #   dialogue      仅 run_base + 可选关 vLLM
 #   post          仅 code_gen + coding_test
+# SKIP_CODING_TEST=1 时，code_gen 结束后不调用 run_coding_test_final_round.sh。默认 0。
 # 用法: bash scripts/run/test.sh <tutor_model> <iteration>
 # dialogue 后关 vLLM：STOP_VLLM_AFTER_RUN_BASE=1；Slurm 下配合 VLLM_TUTOR_JOB_PID / VLLM_STUDENT_JOB_PID
 
@@ -74,8 +75,12 @@ echo "使用 tutor_model=$tutor_model, iteration=$iteration, TEST_PIPELINE_PHASE
 if [ "$phase" = "post" ]; then
   echo "========== 2. Code generation (run_code_gen_new.sh) =========="
   bash "$PROJECT_ROOT/scripts/run/run_code_gen_new.sh" "$tutor_model" "$iteration"
-  echo "========== 3. Coding test (run_coding_test_final_round.sh) =========="
-  bash "$PROJECT_ROOT/scripts/run/run_coding_test_final_round.sh" "$tutor_model" "$iteration"
+  if [ "${SKIP_CODING_TEST:-0}" = "1" ]; then
+    echo "========== 跳过 coding test（SKIP_CODING_TEST=1） =========="
+  else
+    echo "========== 3. Coding test (run_coding_test_final_round.sh) =========="
+    bash "$PROJECT_ROOT/scripts/run/run_coding_test_final_round.sh" "$tutor_model" "$iteration"
+  fi
   echo "========== post 完成 =========="
   exit 0
 fi
@@ -96,6 +101,10 @@ fi
 
 echo "========== 2. Code generation (run_code_gen_new.sh) =========="
 bash "$PROJECT_ROOT/scripts/run/run_code_gen_new.sh" "$tutor_model" "$iteration"
-echo "========== 3. Coding test (run_coding_test_final_round.sh) =========="
-bash "$PROJECT_ROOT/scripts/run/run_coding_test_final_round.sh" "$tutor_model" "$iteration"
+if [ "${SKIP_CODING_TEST:-0}" = "1" ]; then
+  echo "========== 跳过 coding test（SKIP_CODING_TEST=1） =========="
+else
+  echo "========== 3. Coding test (run_coding_test_final_round.sh) =========="
+  bash "$PROJECT_ROOT/scripts/run/run_coding_test_final_round.sh" "$tutor_model" "$iteration"
+fi
 echo "========== 全部完成 =========="

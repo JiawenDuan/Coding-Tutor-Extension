@@ -1,0 +1,14 @@
+Starting coding test for vanilla_base/opd/Qwen3-8B-opd-task at Monday, November 30, 2026 PM10:05:48 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: low_level
+Completed recall@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/low_level at Monday, November 30, 2026 PM10:13:17 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: low_level
+Completed pass@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/low_level at Monday, November 30, 2026 PM10:45:35 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: med_level
+Completed recall@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/med_level at Monday, November 30, 2026 PM10:51:46 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: med_level
+Completed pass@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/med_level at Monday, November 30, 2026 PM11:21:21 HKT
+Running recall@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: high_level
+Completed recall@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/high_level at Monday, November 30, 2026 PM11:27:58 HKT
+Running pass@1,3,5,10 for tutor_setting: vanilla_base model: Qwen3-8B-opd-task student_level: high_level
+Completed pass@1,3,5,10 for vanilla_base/opd/Qwen3-8B-opd-task/high_level at Monday, November 30, 2026 PM11:57:34 HKT
+All tests completed for vanilla_base/opd/Qwen3-8B-opd-task at Monday, November 30, 2026 PM11:57:34 HKT
